@@ -230,6 +230,7 @@ document.getElementById('stops').innerHTML=ROOMS.map((o,i)=>`<button type="butto
 document.getElementById('stops').onclick=e=>{const u=e.target.dataset.u;if(u)scrollTo({top:walk.offsetTop-60+(walk.offsetHeight-s0())*u/UE,behavior:'smooth'})};const s0=()=>innerHeight-60;
 cap.onclick=()=>{const k=cap.dataset.k;if(k)document.getElementById('swap').click();else flatApi.onspot(spot,true)};
 const goU=u=>{goal=u;setTimeout(()=>goal=null,2500);scrollTo({top:walk.offsetTop-60+(walk.offsetHeight-s0())*u/UE,behavior:'smooth'})};
+document.getElementById('start3d').onclick=()=>goU(ROOMS[0].go);hint.onclick=e=>{e.preventDefault();goU(ROOMS[0].go)};
 /* used by js/picker.js: dress a room's door in a new design */
 Object.assign(flatApi,{room:()=>ROOMS.findIndex(o=>uNow>=o.a&&uNow<o.b),type:i=>i==9?'dbl':ROOMS[i].k,view:v=>pw=v,front:i=>goU(i==9?0:ROOMS[i].o[0]-.05),enter:i=>goU(i==9?2.4:ROOMS[i].go),
  set(i,c,rough,name,k,it){const f=i==9?mainFace:doors[i-1].face,t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;f.map.dispose();f.map=t;f.roughness=rough;f.needsUpdate=true;if(i==9){const two=it.d;mL.visible=mR.visible=two;mS.visible=!two;for(const g of pulls)g.visible=!it.own;if(k=='dbl'&&/^double/.test(it.src))mainEdge.color.set(0x9a8367);else mainEdge.color.set(0x4a2412);return}doors[i-1].hw.visible=!it.own&&!it.d;ROOMS[i].d=name;ROOMS[i].k=k;if(now==i){cap.children[1].textContent=name;cap.dataset.k=k}}});
