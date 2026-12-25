@@ -48,6 +48,7 @@ const dress=()=>later('js/wall-images.js').then(async()=>{for(const k in wall){c
 const tvOn=()=>tvLoad||(tvLoad=later('js/tv-video.js').then(()=>{const b=atob(TV_MP4),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);window.TV_MP4='';const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.addEventListener('playing',()=>{const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;tvMat.map?.dispose();tvMat.map=t;tvMat.color.set(0xffffff);tvMat.needsUpdate=true},{once:true});v.src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));tvV=v}).catch(()=>{}));
 const hall=u=>{if(u>1.4&&u<8.6)tvOn();const see=u>1.4&&u<5.8&&!document.hidden&&!document.querySelector('dialog[open]');if(tvV){if(see&&tvV.paused&&!tvV._t){tvV._t=1;tvV.play().catch(()=>{}).finally(()=>setTimeout(()=>tvV._t=0,1500))}else if(!see&&!tvV.paused)tvV.pause()}
  const n=u<2||u>8.9?'':u<5.35?'tv':'wall';if(n!=spot){spot=n;if(n)cap.children[1].textContent=n=='tv'?'DREAMDOOR videos on the TV':'Our founder and certificates';flatApi.onspot(n)}};
+const rowB=()=>{const w=intro.querySelector('.row');return intro.offsetTop+w.offsetTop+w.offsetHeight+tag.offsetHeight+10};
 const cv=document.getElementById('c-walk'),walk=document.getElementById('walk'),intro=document.getElementById('intro'),tag=document.getElementById('tag'),hint=document.getElementById('hint'),tour=document.getElementById('tour'),cap=document.getElementById('cap'),prog=document.getElementById('prog');
 try{
 root.classList.add('gl');if(calm)root.classList.add('still');
@@ -83,7 +84,7 @@ const st=stage(cv,46,(s,dt)=>{
  const at=ROOMS.findIndex(o=>u>=o.a&&u<o.b);if(at!=lastAt){lastAt=at;flatApi.onroom(at)}if(u>1.2)flatApi.onstart();cap.style.opacity=at<0?0:1;cap.style.visibility=at<0||u<1.5?'hidden':'visible';if(at>=0&&at!=now){now=at;const o=ROOMS[at];cap.children[0].textContent=o.n;cap.children[1].textContent=at==0&&spot=='wall'?'Our founder and certificates':o.d;cap.dataset.k=o.k;[...document.querySelectorAll('#stops button')].forEach((b,j)=>j==at?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
  prog.style.transform=`scaleX(${p})`;
  const on=(calm?1:clamp((T1-4.2)/.5))*fade;tag.style.opacity=on;tag.style.visibility=on>.02?'visible':'hidden';
- if(on>.02){s.cam.updateMatrixWorld();tip.set(0,tall?2.02:H+.1,.2).project(s.cam);tag.style.transform=`translate(-50%,-100%) translate(${((tip.x+1)/2*s.w).toFixed(1)}px,${((1-tip.y)/2*s.h-10+(1-on)*14).toFixed(1)}px)`}
+ if(on>.02){s.cam.updateMatrixWorld();tip.set(0,tall?2.02:H+.1,.2).project(s.cam);tag.style.transform=`translate(-50%,-100%) translate(${((tip.x+1)/2*s.w).toFixed(1)}px,${Math.max((1-tip.y)/2*s.h-10+(1-on)*14,tall?rowB():0).toFixed(1)}px)`}
 },true);
 const sc=st.scene;sc.background=new T.Color(0x0a1426);sc.fog=new T.Fog(0x0a1426,10,30);
 const plain=(m)=>{m.castShadow=false;return m},rnd=(a,b)=>a+Math.random()*(b-a);
