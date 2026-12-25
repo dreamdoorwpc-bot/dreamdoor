@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.dreamdoor.in/sitemap.xml
